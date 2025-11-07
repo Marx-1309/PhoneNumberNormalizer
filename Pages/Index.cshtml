@@ -1,0 +1,88 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Phone Number Normalizer";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="w-full max-w-lg p-8 space-y-8 bg-white rounded-lg shadow-xl">
+
+            <div class="text-center">
+                <h1 class="text-3xl font-bold text-gray-900">Phone Number Normalizer</h1>
+                <p class="mt-2 text-gray-600">Upload your Excel file to normalize Namibian phone numbers.</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                <div>
+                    <label for="fileUpload" class="block text-sm font-medium text-gray-700">Excel File (.xlsx)</label>
+                    <div class="mt-1">
+                        <input type="file"
+                               name="fileUpload"
+                               id="fileUpload"
+                               required
+                               accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                               class="block w-full text-sm text-gray-500 rounded-lg cursor-pointer
+                                      file:mr-4 file:py-2 file:px-4
+                                      file:rounded-md file:border-0
+                                      file:text-sm file:font-semibold
+                                      file:bg-blue-50 file:text-blue-700
+                                      hover:file:bg-blue-100" />
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">
+                        Numbers should be in Column A of the first sheet.
+                    </p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="p-3 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
+                        <span class="font-medium">Error:</span> @Model.ErrorMessage
+                    </div>
+                }
+                <div>
+                    <button type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent
+                                   rounded-lg shadow-sm text-sm font-medium text-white
+                                   bg-blue-600 hover:bg-blue-700
+                                   focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
+                                   transition-colors duration-150">
+                        Normalize and Download
+                    </button>
+                </div>
+            </form>
+
+            <div class="pt-6 border-t border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Normalization Rules</h3>
+                <ul class="mt-2 list-disc list-inside space-y-1 text-sm text-gray-600">
+                    <li>Removes non-numeric characters (e.g., spaces, '+', 'Bro').</li>
+                    <li>Numbers with 5 or fewer digits are marked as 'Invalid'.</li>
+                    <li><code class="bg-gray-200 px-1 rounded">081, 083, 085</code> prefixes are converted to <code class="bg-gray-200 px-1 rounded">264...</code></li>
+                    <li><code class="bg-gray-200 px-1 rounded">06[1-9]</code> prefixes are converted to <code class="bg-gray-200 px-1 rounded">264...</code></li>
+                    <li>Ideal formats (<code class="bg-gray-200 px-1 rounded">2648...</code>, <code class="bg-gray-200 px-1 rounded">2646...</code>) are kept.</li>
+                    <li>Other numbers (international) have leading zeros stripped.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
